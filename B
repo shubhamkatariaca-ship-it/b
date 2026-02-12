@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine PR</title>
+<style>
+body {
+  background:black;
+  color:#ff69b4;
+  font-family: monospace;
+  text-align:center;
+  overflow:hidden;
+  margin-top:5%;
+}
+button {
+  margin:10px;
+  padding:10px 20px;
+  font-weight:bold;
+  cursor:pointer;
+  background:#ff69b4;
+  border:none;
+  transition: transform 0.3s;
+}
+pre {
+  text-align:left;
+  display:inline-block;
+}
+</style>
+</head>
+<body>
+
+<h1>❤️ Valentine Repo ❤️</h1>
+<pre id="commits"></pre><br>
+<button onclick="alert('Yes! 😌💘')">Approve PR 💖</button>
+<button id="no">Reject 😈</button>
+
+<script>
+// GitHub-style commit messages
+let commits = [
+  "commit a1b2c3: noticed your smile",
+  "commit d4e5f6: feelings developed",
+  "commit g7h8i9: falling harder",
+  "commit j0k1l2: will you be my Valentine? 💖"
+];
+let i=0, j=0;
+function typeCommit() {
+  if(i<commits.length){
+    let line = commits[i];
+    if(j<line.length){
+      document.getElementById("commits").innerHTML += line[j++];
+      setTimeout(typeCommit, 50);
+    } else {
+      document.getElementById("commits").innerHTML += "\n";
+      i++;
+      j=0;
+      setTimeout(typeCommit, 300);
+    }
+  }
+}
+typeCommit();
+
+// "No" button moves away
+let noBtn=document.getElementById("no");
+noBtn.onmouseover=()=>{noBtn.style.position="absolute";noBtn.style.top=Math.random()*90+"vh";noBtn.style.left=Math.random()*90+"vw";};
+
+// Floating hearts
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.innerHTML="💖";
+  h.style.position="absolute";
+  h.style.left=Math.random()*100+"vw";
+  h.style.top="100vh";
+  h.style.fontSize=Math.random()*30+20+"px";
+  document.body.appendChild(h);
+  let y=0;
+  let id=setInterval(()=>{
+    y-=2;
+    h.style.top=100+y+"vh";
+    if(y<-120){clearInterval(id);h.remove();}
+  },30);
+},300);
+</script>
+
+</body>
+</html>
